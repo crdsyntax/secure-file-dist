@@ -26,7 +26,7 @@ export class DownloadService {
 
     // 2. Redis Atomic Lock
     const lockKey: string = `${RedisKeys.LOCK_DOWNLOAD_PREFIX}${token}`;
-    const acquired: string | null = await this.redis.set(lockKey, 'locked', 'NX', 'EX', 60);
+    const acquired: string | null = await this.redis.set(lockKey, 'locked', 'EX', 60, 'NX');
     if (!acquired) {
       throw new BadRequestException('Download already in progress');
     }

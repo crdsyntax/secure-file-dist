@@ -1,6 +1,6 @@
 import { Controller, Get, Param, Res, StreamableFile } from '@nestjs/common';
 import { DownloadService } from './download.service';
-import { Response } from 'express';
+import type { Response } from 'express';
 import * as fs from 'fs';
 
 @Controller('download')
